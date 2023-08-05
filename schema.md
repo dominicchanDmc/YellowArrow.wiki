@@ -19,7 +19,6 @@
 | `id`           | bigint    | not null, primary key |
 | `product_name` | string    | not null, indexed     |
 | `price`        | float     | not null              |
-| `description`  | string    |                       |
 | `categories`   | string    | not null, indexed     |
 | `on_sale`      | boolean   |     |
 | `discount`      | float     |     |
@@ -35,6 +34,7 @@
 |---------------|-----------|--------------------------------|
 | `id`          | bigint    | not null, primary key          |
 | `product_id`    | bigint    | not null, indexed, foreign key |
+| `description`  | string    |                       |
 | `detail_name1`  | string    |                                |
 | `detail_value1` | string    |                                |
 | `detail_name2`  | string    |                                |
