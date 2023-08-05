@@ -45,6 +45,9 @@
 | `detail_value4` | string    |                                |
 | `detail_name5`  | string    |                                |
 | `detail_value5` | string    |                                |
+| `sub_rating_name_1` | string    |                                |
+| `sub_rating_name_2` | string    |                                |
+| `sub_rating_name_3` | string    |                                |
 | `created_at`    | datetime  | not null                       |
 | `updated_at`    | datetime  | not null                       |
 + `product_id` references `products`
@@ -58,11 +61,8 @@
 | `product_id`        | bigint    | not null, indexed, foreign key |
 | `viewer_id`           | bigint    | not null, indexed, foreign key |
 | `overall_rating`    | integer   | not null                       |
-| `sub_rating_name_1` | string    |                                |
 | `sub_rating_1`      | integer   |                                |
-| `sub_rating_name_2` | string    |                                |
 | `sub_rating_2`      | integer   |                                |
-| `sub_rating_name_3` | string    |                                |
 | `sub_rating_3`      | integer   |                                |
 | `review_headline`   | string    | not null                       |
 | `review`            | string    | not null                       |
