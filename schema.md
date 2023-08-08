@@ -41,7 +41,7 @@
 | `created_at`    | datetime  | not null                       |
 | `updated_at`    | datetime  | not null                       |
 + `product_id` references `products`
-+ index on `product_id` and `column_name` unique: true`
++ index on `product_id and column_name unique: true`
 + belongs_to `:product`
 + type: **rating** and **detail**
 
@@ -74,5 +74,5 @@
 | `created_at`        | datetime  | not null                       |
 | `updated_at`        | datetime  | not null                       |
 + `rating_id` references `ratings`
-+ index on `rating_id` and `sub_rating_name` unique: true`
++ index on `rating_id and sub_rating_name unique: true`
 + belongs_to `:ratings`
