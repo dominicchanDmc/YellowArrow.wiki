@@ -38,6 +38,7 @@
 | `column_name`  | string    | not null, indexed                       |
 | `column_value` | string    | not null                                |
 | `data_type`    | string    | not null                                 |
+| `seq`          | integer   | not null                                 |
 | `created_at`    | datetime  | not null                       |
 | `updated_at`    | datetime  | not null                       |
 + `product_id` references `products`
