@@ -50,7 +50,7 @@
 |-------------------|-----------|--------------------------------|
 | `id`                | bigint    | not null, primary key          |
 | `product_id`        | bigint    | not null, indexed, foreign key |
-| `viewer_id`           | bigint    | not null, indexed, foreign key |
+| `viewer_id`         | bigint    | not null, indexed, foreign key |
 | `overall_rating`    | integer   | not null                       |
 | `review_headline`   | string    | not null                       |
 | `review`            | string    | not null                       |
@@ -58,8 +58,7 @@
 | `updated_at`        | datetime  | not null                       |
 + `product_id` references `products`
 + `viewer_id` references `users`
-+ index on `product_id, unique: true`
-+ index on `viewer_id, unique: true`
++ index on `product_id and viewer_id unique: true`
 + has_many `:subRatings`
 + belongs_to `:product`
 + belongs_to `:user`
@@ -69,10 +68,28 @@
 |-------------------|-----------|--------------------------------|
 | `id`                | bigint    | not null, primary key          |
 | `rating_id`         | bigint    | not null, indexed, foreign key |
+| `sub_rating_name`   | string    | not null, indexed                           |
 | `sub_rating_mark`   | integer   | not null                               |
-| `sub_rating_name`   | string| not null                               |
 | `created_at`        | datetime  | not null                       |
 | `updated_at`        | datetime  | not null                       |
 + `rating_id` references `ratings`
 + index on `rating_id and sub_rating_name unique: true`
 + belongs_to `:ratings`
+
+## **orderHistory**
+| column name       | data type | details                        |
+|-------------------|-----------|--------------------------------|
+| `id`                | bigint    | not null, primary key          |
+| `user_id`           | bigint    | not null, indexed, foreign key |
+| `order_id`          | bigint    | not null                               |
+| `product_id`        | bigint    | not null, foreign key                               |
+| `order_date`        | datetime  | not null                               |
+| `quantity`          | integer   | not null                               |
+| `sale_price`        | float     | not null              |
+| `created_at`        | datetime  | not null                       |
+| `updated_at`        | datetime  | not null                       |
++ `user_id` references `users`
++ `product_id` references `products`
++ index on `user_id`
++ belongs_to `:user`
++ has_one`:product`
