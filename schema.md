@@ -18,6 +18,7 @@
 |--------------|-----------|-----------------------|
 | `id`           | bigint    | not null, primary key |
 | `product_name` | string    | not null, indexed     |
+| `description`  | string    |                       |
 | `price`        | float     | not null              |
 | `categories`   | string    | not null, indexed     |
 | `on_sale`      | boolean   |     |
@@ -26,7 +27,7 @@
 | `updated_at`   | datetime  | not null              |
 + index on `product_name, unique: true`
 + index on `categories, unique: true`
-+ has_one `:product_details`
++ has_many `:product_details`
 + has_many `:ratings`
 
 ## **product_details**
@@ -34,25 +35,15 @@
 |---------------|-----------|--------------------------------|
 | `id`          | bigint    | not null, primary key          |
 | `product_id`    | bigint    | not null, indexed, foreign key |
-| `description`  | string    |                       |
-| `detail_name1`  | string    |                                |
-| `detail_value1` | string    |                                |
-| `detail_name2`  | string    |                                |
-| `detail_value2` | string    |                                |
-| `detail_name3`  | string    |                                |
-| `detail_value3` | string    |                                |
-| `detail_name4`  | string    |                                |
-| `detail_value4` | string    |                                |
-| `detail_name5`  | string    |                                |
-| `detail_value5` | string    |                                |
-| `sub_rating_name_1` | string    |                                |
-| `sub_rating_name_2` | string    |                                |
-| `sub_rating_name_3` | string    |                                |
+| `column_name`  | string    | not null, indexed                       |
+| `column_value` | string    | not null                                |
+| `data_type`    | string    | not null                                 |
 | `created_at`    | datetime  | not null                       |
 | `updated_at`    | datetime  | not null                       |
 + `product_id` references `products`
-+ index on `product_id, unique: true`
++ index on `product_id` and `column_name` unique: true`
 + belongs_to `:product`
++ type: **rating** and **detail**
 
 ## **ratings**
 | column name       | data type | details                        |
@@ -61,9 +52,6 @@
 | `product_id`        | bigint    | not null, indexed, foreign key |
 | `viewer_id`           | bigint    | not null, indexed, foreign key |
 | `overall_rating`    | integer   | not null                       |
-| `sub_rating_1`      | integer   |                                |
-| `sub_rating_2`      | integer   |                                |
-| `sub_rating_3`      | integer   |                                |
 | `review_headline`   | string    | not null                       |
 | `review`            | string    | not null                       |
 | `created_at`        | datetime  | not null                       |
@@ -72,5 +60,19 @@
 + `viewer_id` references `users`
 + index on `product_id, unique: true`
 + index on `viewer_id, unique: true`
++ has_many `:subRatings`
 + belongs_to `:product`
 + belongs_to `:user`
+
+## **subRatings**
+| column name       | data type | details                        |
+|-------------------|-----------|--------------------------------|
+| `id`                | bigint    | not null, primary key          |
+| `rating_id`         | bigint    | not null, indexed, foreign key |
+| `sub_rating_mark`   | integer   | not null                               |
+| `sub_rating_name`   | string| not null                               |
+| `created_at`        | datetime  | not null                       |
+| `updated_at`        | datetime  | not null                       |
++ `rating_id` references `ratings`
++ index on `rating_id` and `sub_rating_name` unique: true`
++ belongs_to `:ratings`
