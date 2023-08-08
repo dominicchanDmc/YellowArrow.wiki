@@ -1,15 +1,28 @@
 # Frontend Routes
 
 + `/`
-   + `Products`
+   + `ProductsIndex`
+     + `ProductsList`
 + `/login`
    + `SessionForm`
 + `/signup`
    + `SessionForm`
-+ `Products`
++ `/users/:userId`
+   + `OrderHistory`
++ `/products`
    + `ProductsIndex`
      + `ProductsList`
-+ `/users/:userId`
-   +`userProfile`
++ `/products/:productId`
+   + `ProductShow`
++ `/shoppingCart`
+   + `CartIndex`
+     + `CartList`
++ `/reviews/:productId/new`
+   + `ReviewForm`
++ `/reviews/:reviewId`
+   + `ReviewShow`
++ `/reviews/:reviewId/edit`
+   + `ReviewForm`
+
 
 
