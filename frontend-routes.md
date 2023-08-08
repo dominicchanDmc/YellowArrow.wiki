@@ -19,10 +19,5 @@
      + `CartList`
 + `/reviews/:productId/new`
    + `ReviewForm`
-+ `/reviews/:reviewId`
-   + `ReviewShow`
 + `/reviews/:reviewId/edit`
    + `ReviewForm`
-
-
-
