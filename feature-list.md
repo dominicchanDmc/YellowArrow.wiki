@@ -16,6 +16,7 @@ AmazonFSP, a Amazon clone, is a shopping platform that allow users to search, bu
 + user can delete the reviews and ratings
 ### 6.Search (08/22, 1 days)
 + User can search the product by name or Categories
-### 7.Order history (08/23, 1 days)
-+ User can check the order history they buy
+### 7.Order history & Reviews history (08/23, 1 - 1.5 days)
++ User can check the order history
++ User can check the reviews history
 ### 8.Production README (08/24, 0.5 days)
