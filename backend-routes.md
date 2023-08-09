@@ -28,4 +28,6 @@
 ## `orders`
 `GET /api/orders` - returns order history by user Id
 
-`POST /api/orders` - creates a orders (check out the shopping cart)
+`POST /api/orders` - creates a orders (check out the shopping cart, login required)
+
+(user can put the products to shopping cart without login, the shopping cart data will store at cookie until check out)
