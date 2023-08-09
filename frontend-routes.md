@@ -10,6 +10,7 @@
 + `/users/:userId`
    + `userComponent`
      + `OrderHistory`
+     + `ReviewsHistory`
 + `/products`
    + `ProductsIndex`
      + `ProductsList`
