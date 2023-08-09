@@ -27,3 +27,5 @@
 
 ## `orders`
 `GET /api/orders` - returns order history by user Id
+
+`POST /api/orders` - creates a orders (check out the shopping cart)
