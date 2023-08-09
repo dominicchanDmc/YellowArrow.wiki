@@ -23,5 +23,7 @@
    + `ReviewForm`
 + `/reviews/:reviewId/edit`
    + `ReviewForm`
++ `/reviews`
+   + `ReviewsList`
 + `/orders`
    + `OrderHistory`
