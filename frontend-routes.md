@@ -8,7 +8,8 @@
 + `/signup`
    + `SessionForm`
 + `/users/:userId`
-   + `OrderHistory`
+   + `userComponent`
+     + `OrderHistory`
 + `/products`
    + `ProductsIndex`
      + `ProductsList`
