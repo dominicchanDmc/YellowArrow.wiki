@@ -17,7 +17,7 @@
 `GET /api/chirps/:id` - returns product detail and all the reviews for this products
 
 ## `reviews`
-`GET /api/reviews` - returns reviews by userId
+`GET /api/reviews` - returns reviews by user Id
 
 `POST /api/review` - creates a review
 
@@ -25,5 +25,5 @@
 
 `DELETE /api/review/:id` - remove a review
 
-## `order`
-`GET /api/order` - returns order history by userId
+## `orders`
+`GET /api/orders` - returns order history by user Id
