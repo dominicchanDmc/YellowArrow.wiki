@@ -12,6 +12,8 @@
 + index on `username, unique: true`
 + index on `session_token, unique: true`
 + has_many `:ratings`
++ has_many `:orderHistory`
++ has_one `:cartItem`
 
 ## **products**
 | column name  | data type | details               |
@@ -29,6 +31,8 @@
 + index on `categories, unique: true`
 + has_many `:product_details`
 + has_many `:ratings`
++ belongs_to `:orderHistory`
++ belongs_to `:cartItem`
 
 ## **product_details**
 | column name   | data type | details                        |
@@ -94,3 +98,24 @@
 + index on `user_id`
 + belongs_to `:user`
 + has_one`:product`
+
+## **cartItem** (TBC)
+| column name | data type | details               |
+|-------------|-----------|-----------------------|
+| id          | bigint    | not null, primary key |
+| order_id    | bigint    | not null, indexed     |
+| user_id     | bigint    | foreign key           |
+| guest_token | string    |                       |
+| product_id  | integer   | not null              |
+| quantity    | integer   | not null              |
+| price       | float     | not null              |
+| discount    | float     |                       |
+| created_at  | datetime  | not null              |
+| updated_at  | datetime  | not null              |
++ `user_id` references `users`
++ `product_id` references `products`
++ index on `order_id` ,`user_id` and `product_id` unique: true
++ index on `order_id` ,`user_id` and `guest_token` unique: true
++ has_one`:product`
++ belongs_to `:user`
+
