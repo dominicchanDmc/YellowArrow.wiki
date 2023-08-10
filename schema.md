@@ -102,20 +102,20 @@
 ## **cartItem** (TBC)
 | column name | data type | details               |
 |-------------|-----------|-----------------------|
-| id          | bigint    | not null, primary key |
-| order_id    | bigint    | not null, indexed     |
-| user_id     | bigint    | foreign key           |
-| guest_token | string    |                       |
-| product_id  | integer   | not null              |
-| quantity    | integer   | not null              |
-| price       | float     | not null              |
-| discount    | float     |                       |
-| created_at  | datetime  | not null              |
-| updated_at  | datetime  | not null              |
+| `id`          | bigint    | not null, primary key |
+| `order_id`    | bigint    | not null, indexed     |
+| `user_id`     | bigint    | foreign key           |
+| `guest_token` | string    | (session_token for guest)                      |
+| `product_id`  | integer   | not null              |
+| `quantity`    | integer   | not null              |
+| `price`       | float     | not null              |
+| `discount`    | float     |                       |
+| `created_at`  | datetime  | not null              |
+| `updated_at`  | datetime  | not null              |
 + `user_id` references `users`
 + `product_id` references `products`
-+ index on `order_id` ,`user_id` and `product_id` unique: true
-+ index on `order_id` ,`user_id` and `guest_token` unique: true
++ index on `order_id` ,`user_id` and `product_id unique: true`
++ index on `order_id` ,`user_id` and `guest_token unique: true`
 + has_one`:product`
 + belongs_to `:user`
 
