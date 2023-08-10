@@ -28,13 +28,13 @@
 ## `orders`
 `GET /api/orders` - returns order history by user Id
 
-`POST /api/orders` - creates a orders (check out the shopping cart, login required)
+`POST /api/order` - creates a orders (check out the shopping cart, login required)
 
 ## `cartItems`
 `GET /api/cartItems ` - returns cartItem by user Id or guest_token
 
-`POST /api/cartItems ` - creates cartItems
+`POST /api/cartItem ` - creates cartItems
 
-`PATCH /api/cartItems/:id` - edit  cartItems
+`PATCH /api/cartItem/:id` - edit  cartItems
 
-`DELETE /api/cartItems/:id` - remove a cartItems
+`DELETE /api/cartItem/:id` - remove a cartItems
