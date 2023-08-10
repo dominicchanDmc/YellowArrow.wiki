@@ -30,4 +30,11 @@
 
 `POST /api/orders` - creates a orders (check out the shopping cart, login required)
 
-(user can put the products to shopping cart without login, the shopping cart data will store at cookie until check out)
+## `cartItems`
+`GET /api/cartItems ` - returns cartItem by user Id or guest_token
+
+`POST /api/cartItems ` - creates cartItems
+
+`PATCH /api/cartItems/:id` - edit  cartItems
+
+`DELETE /api/cartItems/:id` - remove a cartItems
