@@ -103,7 +103,7 @@
 | column name | data type | details               |
 |-------------|-----------|-----------------------|
 | `id`          | bigint    | not null, primary key |
-| `order_id`    | bigint    | not null, indexed     |
+| `cart_id`    | bigint    | not null, indexed     |
 | `user_id`     | bigint    | foreign key           |
 | `guest_token` | string    | (session_token for guest)                      |
 | `product_id`  | integer   | not null              |
