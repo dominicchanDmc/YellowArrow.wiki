@@ -23,7 +23,6 @@
 | `description`  | string    |                       |
 | `price`        | float     | not null              |
 | `categories`   | string    | not null, indexed     |
-| `on_sale`      | boolean   |     |
 | `discount`      | float     |     |
 | `created_at`   | datetime  | not null              |
 | `updated_at`   | datetime  | not null              |
