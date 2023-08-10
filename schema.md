@@ -99,7 +99,7 @@
 + belongs_to `:user`
 + has_one`:product`
 
-## **cartItem** (TBC)
+## **cartItems** (TBC)
 | column name | data type | details               |
 |-------------|-----------|-----------------------|
 | `id`          | bigint    | not null, primary key |
