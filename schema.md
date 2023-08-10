@@ -113,8 +113,7 @@
 | `updated_at`  | datetime  | not null              |
 + `user_id` references `users`
 + `product_id` references `products`
-+ index on `order_id` ,`user_id` and `product_id unique: true`
-+ index on `order_id` ,`user_id` and `guest_token unique: true`
++ index on `order_id` ,`user_id` , `guest_token` and `product_id unique: true`
 + has_one`:product`
 + belongs_to `:user`
 
