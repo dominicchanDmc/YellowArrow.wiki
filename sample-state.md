@@ -14,7 +14,6 @@
         description:"Amazon Smart Plug works with Alexa to add voice control to any outlet.",
         price: 24.99,
         categories:"Smart Home",
-        on_sale:true,
         discount: 20,
         imgUrl: null  
       },
@@ -24,8 +23,7 @@
         description:"",
         price: 34.99,
         categories:"Smart Home",
-        on_sale:true,
-        discount: 20,
+        discount: 10,
         imgUrl: null 
       }
     },
@@ -117,6 +115,28 @@
         order_date:"08/07/2023",
         quantity:1,
         sale_price:34.99
+      },
+    },
+    cartItems : {
+      1:{
+        id: 1, 
+        cart_id: 1,
+        user_id:1,
+        guest_token: null,
+        product_id:1,
+        quantity:1,
+        price:24.99
+        discount:20
+      },
+      2:{
+        id: 2, 
+        cart_id: 1,
+        user_id:1,
+        guest_token: null,
+        product_id:2,
+        quantity:2,
+        price:34.99
+        discount:10
       }
     }
   },
