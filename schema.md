@@ -28,26 +28,9 @@
 | `updated_at`   | datetime  | not null              |
 + index on `product_name, unique: true`
 + index on `categories, unique: true`
-+ has_many `:product_details`
 + has_many `:ratings`
 + belongs_to `:orderHistory`
 + belongs_to `:cartItem`
-
-## **product_details**
-| column name   | data type | details                        |
-|---------------|-----------|--------------------------------|
-| `id`          | bigint    | not null, primary key          |
-| `product_id`    | bigint    | not null, indexed, foreign key |
-| `column_name`  | string    | not null, indexed                       |
-| `column_value` | string    | not null                                |
-| `data_type`    | string    | not null                                 |
-| `seq`          | integer   | not null                                 |
-| `created_at`    | datetime  | not null                       |
-| `updated_at`    | datetime  | not null                       |
-+ `product_id` references `products`
-+ index on `product_id and column_name unique: true`
-+ belongs_to `:product`
-+ type: **rating** and **detail**
 
 ## **ratings**
 | column name       | data type | details                        |
@@ -63,22 +46,8 @@
 + `product_id` references `products`
 + `viewer_id` references `users`
 + index on `product_id and viewer_id unique: true`
-+ has_many `:subRatings`
 + belongs_to `:product`
 + belongs_to `:user`
-
-## **subRatings**
-| column name       | data type | details                        |
-|-------------------|-----------|--------------------------------|
-| `id`                | bigint    | not null, primary key          |
-| `rating_id`         | bigint    | not null, indexed, foreign key |
-| `sub_rating_name`   | string    | not null, indexed                           |
-| `sub_rating_mark`   | integer   | not null                               |
-| `created_at`        | datetime  | not null                       |
-| `updated_at`        | datetime  | not null                       |
-+ `rating_id` references `ratings`
-+ index on `rating_id and sub_rating_name unique: true`
-+ belongs_to `:ratings`
 
 ## **orderHistory**
 | column name       | data type | details                        |
@@ -104,16 +73,13 @@
 | `id`          | bigint    | not null, primary key |
 | `cart_id`    | bigint    | not null, indexed     |
 | `user_id`     | bigint    | foreign key           |
-| `guest_token` | string    | (session_token for guest)                      |
 | `product_id`  | integer   | not null              |
 | `quantity`    | integer   | not null              |
-| `price`       | float     | not null              |
-| `discount`    | float     |                       |
 | `created_at`  | datetime  | not null              |
 | `updated_at`  | datetime  | not null              |
 + `user_id` references `users`
 + `product_id` references `products`
-+ index on `order_id` ,`user_id` , `guest_token` and `product_id unique: true`
++ index on `order_id` ,`user_id` and `product_id unique: true`
 + has_one`:product`
 + belongs_to `:user`
 
