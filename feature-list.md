@@ -1,5 +1,5 @@
 # Feature list
-AmazonFSP, a Amazon clone, is a shopping platform that allow users to search, buy, review and rating the products
+YellowArrow , a Amazon clone, is a shopping platform that allow users to search, buy, review and rating the products
 
 ### 1.Hosting (08/11/2023)
 ### 2.New account creation, login (08/12 ,2 days)
