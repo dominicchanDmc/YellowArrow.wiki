@@ -1,8 +1,8 @@
-Welcome to the AmazonFSP wiki!
+Welcome to the YellowArrow wiki!
 
-# AmazonFSP Design Documents
+# YellowArrow Design Documents
 
-AmazonFSP live
+YellowArrow live
 
 + [Feature List](feature-list)
 + [Schema](schema)
