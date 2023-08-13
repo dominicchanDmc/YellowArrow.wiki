@@ -1,11 +1,9 @@
 ```js
 {
   entities: {
-    users: {
-      1: {
+    user: {
         id: 1,
         username: "Micky"
-      }
     },
     products: {
       1: {
