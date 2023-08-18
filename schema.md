@@ -67,11 +67,10 @@
 + belongs_to `:user`
 + has_one`:product`
 
-## **cartItems** (TBC)
+## **cartItems**
 | column name | data type | details               |
 |-------------|-----------|-----------------------|
 | `id`          | bigint    | not null, primary key |
-| `cart_id`    | bigint    | not null, indexed     |
 | `user_id`     | bigint    | foreign key           |
 | `product_id`  | integer   | not null              |
 | `quantity`    | integer   | not null              |
@@ -79,7 +78,7 @@
 | `updated_at`  | datetime  | not null              |
 + `user_id` references `users`
 + `product_id` references `products`
-+ index on `order_id` ,`user_id` and `product_id unique: true`
++ index on `user_id` and `product_id unique: true`
 + has_one`:product`
 + belongs_to `:user`
 
